@@ -18,13 +18,13 @@ class MasterKeyword extends Model
                 ?? $r->input('title');
 
             $query = MasterUserDetail::query()
-                ->leftJoin('business_info', 'master_user_details.user_id', '=', 'business_info.user_id')
-                ->leftJoin('master_industries', 'master_industries.id', '=', 'business_info.industry_id')
+                ->leftJoin('business_infos', 'master_user_details.user_id', '=', 'business_infos.user_id')
+                ->leftJoin('master_industries', 'master_industries.id', '=', 'business_infos.industry_id')
                 ->select(
                     'master_user_details.*',
-                    'business_info.legal_name as business_name', // Replace with actual column names
-                    'business_info.industry_id',
-                    'master_industries.name as industry_name'
+                    'business_infos.legal_name as business_name', 
+                    'business_infos.industry_id',
+                    'master_industries.title as industry_name'
                 );
 
             if (!empty(trim($title ?? ''))) {
