@@ -22,7 +22,7 @@ class MasterKeyword extends Model
                 ->leftJoin('master_industries', 'master_industries.id', '=', 'business_info.industry_id')
                 ->select(
                     'master_user_details.*',
-                    'business_info.legal_name', // Replace with actual column names
+                    'business_info.legal_name as business_name', // Replace with actual column names
                     'business_info.industry_id',
                     'master_industries.name as industry_name'
                 );
